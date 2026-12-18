@@ -1,0 +1,23 @@
+// Superficie de vidrio (glassmorphism) reutilizable.
+//
+// Los tokens `--glass-*` viven en `src/styles.scss` (`:root` y `dark-tokens`),
+// así que este mixin no fija colores: solo compone el efecto. Se importa desde
+// `styles.scss` (tarjetas) y desde los componentes que lo necesiten
+// (por ejemplo el header), para no repetir la receta.
+
+// Solo el desenfoque del fondo. Útil cuando el elemento ya define su propio
+// borde/sombra (p. ej. la barra del header, que solo tiene borde inferior).
+@mixin backdrop {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+// Superficie completa: fondo translúcido + borde + brillo superior + sombra.
+@mixin surface {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    var(--glass-shadow);
+  @include backdrop;
+}

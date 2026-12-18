@@ -1,0 +1,70 @@
+<section id="sobre-mi" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head" appRevealGroup>
+      <p class="eyebrow">{{ copy.eyebrow }}</p>
+      <h2 id="about-title" class="section-title">{{ copy.title }}</h2>
+      <p class="section-lead">{{ copy.lead }}</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-body" appRevealGroup>
+        @for (paragraph of profile.bio; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+
+        @if (profile.resumeUrl) {
+          <a
+            class="about-resume"
+            [href]="profile.resumeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="download" [size]="16" />
+            Descargar CV
+          </a>
+        }
+      </div>
+
+      <aside class="about-card card" appReveal appRevealFrom="right" aria-label="Datos rápidos">
+        <div class="about-avatar">
+          @if (profile.avatarUrl) {
+            <img
+              [src]="profile.avatarUrl"
+              [alt]="'Foto de ' + profile.name"
+              width="88"
+              height="88"
+            />
+          } @else {
+            <span aria-hidden="true">{{ initials }}</span>
+          }
+        </div>
+
+        <p class="about-name">{{ profile.name }}</p>
+        <p class="about-role">{{ profile.role }}</p>
+
+        <ul class="about-stats">
+          @for (stat of profile.stats; track stat.label) {
+            <li class="stat">
+              <span class="stat-value" aria-hidden="true">
+                <span [appCountUp]="stat.countTo" [countSuffix]="stat.suffix ?? ''"></span>
+              </span>
+              <span class="stat-label">
+                <span class="sr-only">{{ stat.countTo }}{{ stat.suffix ?? '' }} </span>
+                {{ stat.label }}
+              </span>
+            </li>
+          }
+        </ul>
+
+        <dl class="facts">
+          @for (fact of profile.facts; track fact.label) {
+            <div class="fact">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>

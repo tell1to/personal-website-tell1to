@@ -1,0 +1,247 @@
+@use '../../../styles/glass' as glass;
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/*
+ * El fondo difuminado vive en un pseudo-elemento y NO en `.site-header`.
+ * `backdrop-filter` (igual que `filter` o `transform`) en el propio header lo
+ * convierte en el bloque contenedor del menú móvil, que es `position: fixed`:
+ * el panel perdía su altura y sus enlaces se veían encima del contenido sin
+ * fondo. En el pseudo-elemento se conserva el desenfoque y el menú se coloca
+ * bien respecto al viewport.
+ */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--glass-bg-soft);
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(var(--glass-saturate));
+  transition: background-color 0.3s ease;
+}
+
+/* Barra más opaca al hacer scroll: mismo lenguaje visual que las tarjetas. */
+.site-header.is-scrolled {
+  border-bottom-color: var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    var(--glass-shadow);
+}
+
+.site-header.is-scrolled::before {
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.brand {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-list a {
+  display: inline-flex;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.nav-list a:hover {
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+
+.nav-list a.is-active {
+  color: var(--navy-contrast);
+  background: var(--navy);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle,
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  /* 44 px: el mínimo de área táctil recomendado; con 40 px los dos botones del
+     header quedaban justo por debajo en móvil. */
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+  background: var(--bg-soft);
+}
+
+.theme-toggle app-icon {
+  transition: transform 0.35s var(--reveal-ease);
+}
+
+.theme-toggle:hover app-icon {
+  transform: scale(1.1);
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    display: block;
+    padding: clamp(1.5rem, 6vw, 2.5rem) var(--gutter) 3rem;
+    background-color: var(--glass-bg-strong);
+    border-top: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      var(--glass-shadow);
+    @include glass.backdrop;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.75rem);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s var(--ease),
+      visibility 0.25s;
+  }
+
+  .site-header.is-open .nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-list {
+    counter-reset: nav-item;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .nav-list li {
+    counter-increment: nav-item;
+  }
+
+  .site-header.is-open .nav-list li {
+    animation: nav-item-in 0.4s var(--ease) both;
+  }
+
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    font-size: clamp(1.15rem, 5vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Índice numerado: da ritmo y jerarquía sin tocar el HTML. */
+  .nav-list a::before {
+    content: counter(nav-item, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    color: var(--ink-3);
+    transition: color 0.2s ease;
+  }
+
+  .nav-list a:hover {
+    background: var(--bg-soft);
+  }
+
+  .nav-list a.is-active {
+    background: var(--navy-soft);
+    color: var(--navy-ink);
+  }
+
+  .nav-list a.is-active::before {
+    color: var(--accent);
+  }
+}
+
+/* Entrada de las filas al abrir el menú móvil. */
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respaldo sin `backdrop-filter`: fondo más opaco para mantener el contraste. */
+@supports not ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  .site-header::before,
+  .site-header.is-scrolled::before {
+    background-color: var(--glass-bg-strong);
+  }
+
+  @media (max-width: 860px) {
+    .nav {
+      background-color: var(--glass-bg-strong);
+    }
+  }
+}

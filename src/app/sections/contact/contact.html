@@ -1,0 +1,47 @@
+<section id="contacto" class="section section--soft" aria-labelledby="contact-title">
+  <div class="container contact-inner">
+    <div class="section-head" appRevealGroup>
+      <p class="eyebrow">{{ copy.eyebrow }}</p>
+      <h2 id="contact-title" class="section-title">{{ copy.title }}</h2>
+      <p class="section-lead">{{ copy.lead }}</p>
+    </div>
+
+    <a class="contact-mail" [href]="'mailto:' + profile.email" appReveal appRevealFrom="zoom">
+      <span>{{ profile.email }}</span>
+      <app-icon name="arrowRight" [size]="24" />
+    </a>
+
+    <ul class="contact-grid" appRevealGroup>
+      <li class="contact-item">
+        <span class="contact-label">
+          <app-icon name="mapPin" [size]="16" />
+          Ubicación
+        </span>
+        <span class="contact-value">{{ profile.location }}</span>
+      </li>
+
+      <li class="contact-item">
+        <span class="contact-label">
+          <app-icon name="phone" [size]="16" />
+          Teléfono
+        </span>
+        <a class="contact-value" [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
+      </li>
+
+      <li class="contact-item contact-item--wide">
+        <span class="contact-label">
+          <app-icon name="globe" [size]="16" />
+          En la web
+        </span>
+        <span class="contact-socials">
+          @for (social of socials; track social.url) {
+            <a [href]="social.url" target="_blank" rel="noopener noreferrer">
+              <app-icon [name]="social.icon" [size]="16" />
+              {{ social.label }}
+            </a>
+          }
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<section id="proyectos" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head" appRevealGroup>
+      <p class="eyebrow">{{ copy.eyebrow }}</p>
+      <h2 id="projects-title" class="section-title">{{ copy.title }}</h2>
+      <p class="section-lead">{{ copy.lead }}</p>
+    </div>
+
+    <ul class="projects-grid" appRevealGroup>
+      @for (project of projects; track project.title) {
+        <li class="project card" [class.project--featured]="project.highlight">
+          <div class="project-head">
+            <span class="project-year">{{ project.year }}</span>
+            @if (project.highlight) {
+              <span class="badge">Destacado</span>
+            }
+          </div>
+
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-summary">{{ project.summary }}</p>
+
+          <ul class="chip-list project-tags">
+            @for (tag of project.tags; track tag) {
+              <li class="chip">{{ tag }}</li>
+            }
+          </ul>
+
+          @if (project.demoUrl || project.repoUrl) {
+            <div class="project-links">
+              @if (project.demoUrl) {
+                <a [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
+                  Ver demo
+                  <app-icon name="external" [size]="16" />
+                  <span class="sr-only">de {{ project.title }}</span>
+                </a>
+              }
+
+              @if (project.repoUrl) {
+                <a [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
+                  <app-icon name="github" [size]="16" />
+                  Código
+                  <span class="sr-only">de {{ project.title }}</span>
+                </a>
+              }
+            </div>
+          }
+        </li>
+      } @empty {
+        <li class="projects-empty">Pronto publicaré nuevos proyectos aquí.</li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+    <p class="hero-availability" appReveal>
+      <span class="dot" aria-hidden="true"></span>
+      {{ profile.availability }}
+    </p>
+
+    <h1 id="hero-title" class="hero-title">
+      <span class="hero-greeting" [appReveal]="80" appRevealFrom="left">Hola, soy</span>
+      <span class="hero-name" [appReveal]="160" appRevealFrom="zoom">{{ profile.name }}</span>
+      <span class="hero-role" [appReveal]="260" appRevealFrom="left">{{ profile.role }}</span>
+    </h1>
+
+    <p class="hero-lead" [appReveal]="340">{{ profile.tagline }}</p>
+
+    <div class="hero-actions" [appReveal]="420">
+      <a class="btn btn--primary" href="#proyectos">
+        Ver proyectos
+        <app-icon name="arrowRight" [size]="16" />
+      </a>
+
+      @if (profile.resumeUrl) {
+        <a
+          class="btn btn--ghost"
+          [href]="profile.resumeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Descargar CV
+          <app-icon name="download" [size]="16" />
+        </a>
+      } @else {
+        <a class="btn btn--ghost" [href]="'mailto:' + profile.email">
+          Escríbeme
+          <app-icon name="mail" [size]="16" />
+        </a>
+      }
+    </div>
+
+    <ul class="hero-socials" [appReveal]="500">
+      @for (social of socials; track social.url) {
+        <li>
+          <a
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.label"
+          >
+            <app-icon [name]="social.icon" [size]="18" />
+            <span>{{ social.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <a class="hero-scroll" href="#sobre-mi" aria-label="Ir a la sección Sobre mí">
+    <app-icon name="arrowDown" [size]="18" />
+  </a>
+</section>

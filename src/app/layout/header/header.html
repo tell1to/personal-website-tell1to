@@ -1,0 +1,61 @@
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <div class="container header-inner">
+    <a
+      class="brand"
+      href="#inicio"
+      (click)="onNavigate()"
+      [attr.aria-label]="'Ir al inicio — ' + profile.name"
+    >
+      {{ profile.name }}
+    </a>
+
+    <nav class="nav" aria-label="Secciones del portafolio">
+      <ul id="nav-principal" class="nav-list">
+        @for (item of navItems; track item.id) {
+          <li>
+            <a
+              [href]="'#' + item.id"
+              [class.is-active]="activeId() === item.id"
+              [attr.aria-current]="activeId() === item.id ? 'true' : null"
+              (click)="onNavigate()"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary btn--sm header-cta" [href]="'mailto:' + profile.email">
+        Hablemos
+        <app-icon name="arrowRight" [size]="16" />
+      </a>
+
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="onThemeToggle($event)"
+        aria-label="Tema oscuro"
+        [attr.aria-pressed]="theme.isDark()"
+        [title]="theme.toggleLabel()"
+      >
+        <app-icon [name]="theme.icon()" [size]="18" />
+      </button>
+
+      <button
+        #menuToggle
+        class="menu-toggle"
+        type="button"
+        (click)="toggleMenu()"
+        aria-controls="nav-principal"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="22" />
+      </button>
+    </div>
+  </div>
+</header>

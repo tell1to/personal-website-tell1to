@@ -1,0 +1,74 @@
+<section id="experiencia" class="section section--soft" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head" appRevealGroup>
+      <p class="eyebrow">{{ copy.eyebrow }}</p>
+      <h2 id="experience-title" class="section-title">{{ copy.title }}</h2>
+      <p class="section-lead">{{ copy.lead }}</p>
+    </div>
+
+    <div class="track-grid">
+      <div class="track">
+        <h3 class="track-title">
+          <app-icon name="briefcase" [size]="18" />
+          Experiencia
+        </h3>
+
+        <ol class="timeline" appRevealGroup="left">
+          @for (job of experience; track job.role + job.org) {
+            <li class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-period">{{ job.period }}</span>
+                @if (job.current) {
+                  <span class="badge">Actual</span>
+                }
+              </div>
+
+              <h4 class="timeline-role">{{ job.role }}</h4>
+
+              <p class="timeline-org">
+                {{ job.org }}
+                @if (job.location) {
+                  <span class="timeline-location">· {{ job.location }}</span>
+                }
+              </p>
+
+              <p class="timeline-description">{{ job.description }}</p>
+
+              @if (job.highlights?.length) {
+                <ul class="timeline-highlights">
+                  @for (highlight of job.highlights; track highlight) {
+                    <li>
+                      <app-icon name="check" [size]="15" />
+                      <span>{{ highlight }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div class="track">
+        <h3 class="track-title">
+          <app-icon name="graduation" [size]="18" />
+          Formación
+        </h3>
+
+        <ol class="timeline timeline--compact" appRevealGroup="right">
+          @for (item of education; track item.title + item.org) {
+            <li class="timeline-item">
+              <span class="timeline-period">{{ item.period }}</span>
+              <h4 class="timeline-role">{{ item.title }}</h4>
+              <p class="timeline-org">{{ item.org }}</p>
+
+              @if (item.description) {
+                <p class="timeline-description">{{ item.description }}</p>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
