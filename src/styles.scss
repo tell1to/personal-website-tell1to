@@ -183,6 +183,10 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  /* Safari en iOS amplía el viewport si algún elemento sobresale en
+     horizontal y encoge todo el contenido (zoom-out). El `clip` del body no
+     basta ahí; ponerlo también en la raíz evita ese reescalado. */
+  overflow-x: clip;
 }
 
 body {
@@ -300,6 +304,13 @@ ol {
 .section {
   padding-block: var(--section-y);
   scroll-margin-top: var(--header-h);
+  /* Los `appReveal` desde izquierda/derecha se desplazan 60 px fuera de su
+     columna antes de revelarse. Sin recortarlo, ese desborde agranda el ancho
+     del documento en móvil y el navegador reescala la página (el fondo
+     aparecía cortado hasta llegar al final, cuando el último reveal se
+     disparaba). `clip` recorta en horizontal sin crear un contenedor de
+     scroll ni afectar al eje vertical. */
+  overflow-x: clip;
 }
 
 .section--soft {

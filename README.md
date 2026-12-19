@@ -200,11 +200,13 @@ desde los componentes que los necesitan.
   Es lo que da «algo que difuminar» al vidrio. Para usar una imagen propia,
   define `--backdrop-image: url('images/fondo.jpg')` (coloca el archivo en
   `public/images/`). La capa sobresale 150 px por la derecha y por abajo
-  (`inset: 0 -150px -150px 0`) y los degradados se miden en `vw`/`vh` a
-  propósito: en móviles el viewport visible cambia unos píxeles al mostrar u
+  (`inset: 0 -150px -150px 0`) y los degradados se miden en `vw`/`vh` a propósito: en móviles el viewport visible cambia unos píxeles al mostrar u
   ocultar la barra del navegador, y una capa fija del tamaño exacto deja un
   corte vertical sin degradado ni cuadrícula. El sobrante lo recorta el
-  `overflow-x: clip` del `body`.
+  `overflow-x: clip` de `html` y `body`. Además, `html` y `.section` recortan
+  en horizontal para que los `appReveal` laterales (que se desplazan 60 px
+  fuera de su columna antes de revelarse) no agranden el documento ni hagan
+  que el navegador móvil reescale la página.
 - **Secciones suaves:** `.section--soft` usa `--section-soft-bg` translúcido
   para dejar ver el patrón; lo usan skills, trayectoria y contacto.
 - **Respaldo:** con `@supports not (backdrop-filter)` el fondo se vuelve más
@@ -398,8 +400,9 @@ antes de tocar animaciones o convenciones de nombres.
    aunque `RevealGroup` lo limita a `revealMaxIndex` (hoy ningún grupo supera 8
    hijos).
 
-**Resueltos (diciembre 2026):** el fondo móvil ya no deja corte en el borde
-derecho (ver «Glassmorphism»).
+**Resueltos (diciembre 2026):** el corte del fondo en móvil (que desaparecía
+al llegar al final) se debía al desborde horizontal de los reveals laterales;
+se corrigió con `overflow-x: clip` en `html` y `.section` (ver «Glassmorphism»).
 
 **Resueltos (noviembre 2026):** el «interruptor fantasma» de animaciones ya no
 existe. [`MotionService`](src/app/shared/motion-mode.ts) solo refleja la
